@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tabuada</title>
+    <style>
+        * {
+            text-align: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        
+        body {
+            margin-top: 20px;
+            background-color: rgb(3, 3, 3);
+            color: rgb(254, 250, 250);
+        }
+        
+        header {
+            background-color: rgb(150, 196, 11);
+            padding: 10px;
+            font-size: 40px;
+            color: whitesmoke;
+            border-radius: 10px;
+        }
+        
+        main {
+            padding: 20px;
+        }
+
+        .caixa {
+            margin: 30px auto;
+            padding: 20px;
+            background: #96C40B;
+            color: black;
+            border-radius: 50px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .but {
+            border-radius: 50px;
+            background: #d7f6a9;
+            width: 100px;
+            height: 50px;
+            margin: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .but:hover {
+            transform: scale(1.1);
+        }
+        
+        .letra {
+            font-size: 18px;
+        }
+
+        #resultado p {
+            margin: 3px 0;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Calculadora de Tabuada</h1>
+    </header>
+    <main>
+        <div class="caixa">
+            <form id="formTabuada">
+                <label class="letra" for="numero">Digite um número:</label><br>
+                <input type="number" id="numero" placeholder="Ex: 5" name="numero" required><br><br>
+                <button class="but" type="submit">Gerar Tabuada</button>
+                <button class="but" type="button" id="limpar">Limpar</button>
+            </form>
+            <div id="resultado"></div>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById("formTabuada");
+        const resultadoDiv = document.getElementById("resultado");
+        const limparBtn = document.getElementById("limpar");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const numero = parseFloat(document.getElementById("numero").value);
+            resultadoDiv.innerHTML = "";
+
+            for (let i = 1; i <= 100; i++) {
+                const resultado = numero * i;
+                const p = document.createElement("p");
+                p.textContent = `${numero} x ${i} = ${resultado}`;
+                resultadoDiv.appendChild(p);
+            }
+        });
+
+        limparBtn.addEventListener("click", function() {
+            resultadoDiv.innerHTML = "";
+            document.getElementById("numero").value = "";
+        });
+    </script>
+</body>
+</html>
